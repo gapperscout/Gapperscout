@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GapperScout — High-Probability Gap Trades, On Autopilot</title>
+    <meta name="description" content="GapperScout scans 2,000+ stocks every morning and delivers 3-8 curated gap setups with verified RVOL, float, and catalyst data. Stop screening. Start trading.">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a26;
+            --border: #2a2a3a;
+            --text: #e8e8f0;
+            --text-muted: #8888a0;
+            --accent: #22c55e;
+            --accent-hover: #16a34a;
+            --accent-glow: rgba(34, 197, 94, 0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Nav */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 24px; max-width: 1100px; margin: 0 auto;
+        }
+        .logo { font-weight: 700; font-size: 20px; color: var(--accent); }
+        .logo span { color: var(--text); }
+        .nav-links { display: flex; gap: 28px; align-items: center; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color .2s; }
+        .nav-links a:hover { color: var(--text); }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border-radius: var(--radius-sm);
+            font-weight: 600; font-size: 15px; cursor: pointer;
+            text-decoration: none; transition: all .2s; border: none;
+        }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-lg { padding: 16px 36px; font-size: 17px; border-radius: var(--radius); }
+
+        /* Hero */
+        .hero {
+            text-align: center; padding: 100px 24px 80px;
+            background: radial-gradient(ellipse at 50% 0%, var(--accent-glow) 0%, transparent 60%);
+        }
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 68px); font-weight: 800;
+            line-height: 1.1; margin-bottom: 20px;
+        }
+        .hero h1 span { color: var(--accent); }
+        .hero p {
+            font-size: 18px; color: var(--text-muted); max-width: 640px;
+            margin: 0 auto 40px; line-height: 1.7;
+        }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; border-radius: 100px;
+            background: var(--surface2); border: 1px solid var(--border);
+            font-size: 13px; color: var(--text-muted); margin-bottom: 24px;
+        }
+        .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* Problem */
+        .problem {
+            padding: 80px 0; text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .problem h2 { font-size: 32px; margin-bottom: 16px; }
+        .problem p { color: var(--text-muted); max-width: 600px; margin: 0 auto 32px; font-size: 16px; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+            max-width: 800px; margin: 0 auto;
+        }
+        .stat-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px 20px; text-align: center;
+        }
+        .stat-number { font-size: 36px; font-weight: 800; color: var(--accent); }
+        .stat-label { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+
+        /* How It Works */
+        .how-it-works { padding: 80px 0; border-top: 1px solid var(--border); text-align: center; }
+        .how-it-works h2 { font-size: 32px; margin-bottom: 48px; }
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 24px; text-align: center; }
+        .step-number { width: 40px; height: 40px; background: var(--accent); color: #000; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; margin-bottom: 16px; }
+        .step h3 { font-size: 18px; margin-bottom: 10px; }
+        .step p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+        /* Features */
+        .features { padding: 80px 0; border-top: 1px solid var(--border); }
+        .features h2 { text-align: center; font-size: 32px; margin-bottom: 48px; }
+        .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .feature-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 28px 24px;
+        }
+        .feature-card .icon { font-size: 28px; margin-bottom: 12px; }
+        .feature-card h3 { font-size: 16px; margin-bottom: 8px; }
+        .feature-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+        /* Pricing */
+        .pricing { padding: 80px 0; border-top: 1px solid var(--border); text-align: center; }
+        .pricing h2 { font-size: 32px; margin-bottom: 8px; }
+        .pricing-sub { color: var(--text-muted); margin-bottom: 40px; font-size: 16px; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+        .pricing-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px 28px;
+            display: flex; flex-direction: column;
+        }
+        .pricing-card.featured {
+            border-color: var(--accent); position: relative;
+            box-shadow: 0 0 32px var(--accent-glow);
+        }
+        .pricing-card.featured::before {
+            content: 'Most Popular'; position: absolute; top: -12px; left: 50%;
+            transform: translateX(-50%); background: var(--accent); color: #000;
+            padding: 4px 16px; border-radius: 100px; font-size: 12px; font-weight: 700;
+        }
+        .pricing-card .plan-name { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .pricing-card .price { font-size: 40px; font-weight: 800; }
+        .pricing-card .price span { font-size: 16px; color: var(--text-muted); font-weight: 400; }
+        .pricing-card .description { color: var(--text-muted); font-size: 14px; margin: 12px 0 24px; }
+        .pricing-card ul { list-style: none; padding: 0; margin: 0 0 28px; flex: 1; }
+        .pricing-card ul li { padding: 8px 0; font-size: 14px; border-bottom: 1px solid var(--border); }
+        .pricing-card ul li:last-child { border-bottom: none; }
+        .pricing-card ul li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+
+        /* FAQ */
+        .faq { padding: 80px 0; border-top: 1px solid var(--border); }
+        .faq h2 { text-align: center; font-size: 32px; margin-bottom: 40px; }
+        .faq-grid { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 20px 24px;
+        }
+        .faq-item h3 { font-size: 15px; margin-bottom: 6px; }
+        .faq-item p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 48px 24px;
+            border-top: 1px solid var(--border); color: var(--text-muted); font-size: 13px;
+        }
+        footer a { color: var(--text-muted); text-decoration: none; }
+        footer a:hover { color: var(--text); }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+    <div class="logo">Gapper<span>Scout</span></div>
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://gapperscout.org/login">Sign In</a>
+        <a href="#" class="btn btn-primary">Run Free Preview</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-badge">🚀 Trusted by active traders — Pro starts at $12/mo</div>
+    <h1>High-Probability Gap Trades, <span>On Autopilot</span></h1>
+    <p>GapperScout scans 2,000+ stocks every morning and delivers 3–8 curated gap setups with verified RVOL, float, and catalyst data. You stop screening. You start trading.</p>
+    <div class="hero-ctas">
+        <a href="#" class="btn btn-primary btn-lg">Run Free Preview →</a>
+        <a href="#pricing" class="btn btn-outline btn-lg">See Plans & Pricing</a>
+    </div>
+</section>
+
+<!-- Problem / Stats -->
+<section class="problem">
+    <div class="container">
+        <h2>Your pre-market routine is costing you</h2>
+        <p>Manual screening. Endless scrolling. 60–90 minutes every morning just to find a handful of setups. That's 20+ hours a month you could be trading or sleeping.</p>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">90 min</div>
+                <div class="stat-label">Average morning manual scan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20+ hrs</div>
+                <div class="stat-label">Lost to screening every month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10 min</div>
+                <div class="stat-label">With GapperScout autopilot</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <h2>How It Works</h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>We Scan 24/7</h3>
+                <p>Our engine runs continuously, screening after-hours movers, overnight gaps, and pre-market volume surges across 2,000+ stocks.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>We Filter & Rank</h3>
+                <p>Every setup is scored by RVOL, float size, catalyst verification, and technical levels. Only the top 3–8 make your watchlist.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>You Trade</h3>
+                <p>Open the app or check your email. Your curated watchlist is waiting. No scrolling. No noise. Just high-probability setups.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+    <div class="container">
+        <h2>Everything You Need to Trade Gaps</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h3>Autopilot Mode</h3>
+                <p>Set it and forget it. GapperScout runs continuously, scanning overnight and pre-market so you wake up to a ready watchlist.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📓</div>
+                <h3>Built-in Trade Journal</h3>
+                <p>Track every trade automatically. Win rate, R-multiple, notes — all in one place. No separate journaling tool needed (save $29/mo).</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🔍</div>
+                <h3>Catalyst Verification</h3>
+                <p>Every setup includes the "why." Earnings beats, FDA approvals, contract wins — real news linked to every gap so you know what's driving the move.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>RVOL + Float + Resistance</h3>
+                <p>Advanced filtering that matters. RVOL tells you if institutions are loading. Float tells you how explosive it could be. Key levels show entry points.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🆓</div>
+                <h3>Free Upgrades Forever</h3>
+                <p>Your subscription keeps improving. New features, better algorithms, enhanced filters — included at no extra charge, always.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📧</div>
+                <h3>Morning Email Scan</h3>
+                <p>Elite tier delivers the top 5 gap setups to your inbox at 7 AM ET. Catalysts, RVOL, key levels — ready before the bell. No login needed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+    <div class="container">
+        <h2>Simple Pricing. No Surprises.</h2>
+        <p class="pricing-sub">Cancel anytime. All plans include free future upgrades.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-name">Free</div>
+                <div class="price">$0 <span>/mo</span></div>
+                <div class="description">Try GapperScout before you commit.</div>
+                <ul>
+                    <li>3-day free preview</li>
+                    <li>Limited daily scans</li>
+                    <li>Basic gap filters</li>
+                    <li>Manual refresh</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">Try Free</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="plan-name">Pro</div>
+                <div class="price">$12 <span>/mo</span></div>
+                <div class="description">Full autopilot screening for serious traders.</div>
+                <ul>
+                    <li>Unlimited daily scans</li>
+                    <li>Autopilot 24/7 mode</li>
+                    <li>Full RVOL / float / catalyst filters</li>
+                    <li>Built-in trade journal</li>
+                    <li>All future upgrades included</li>
+                    <li>Competitors charge $79–$199 for less</li>
+                </ul>
+                <a href="#" class="btn btn-primary" style="width:100%;justify-content:center;">Start Pro →</a>
+            </div>
+            <div class="pricing-card">
+                <div class="plan-name">Elite</div>
+                <div class="price">$23 <span>/mo</span></div>
+                <div class="description">Everything in Pro + morning scan delivered.</div>
+                <ul>
+                    <li>Everything in Pro</li>
+                    <li>Daily morning email scan (7 AM ET)</li>
+                    <li>Top 5 setups with catalysts & levels</li>
+                    <li>Priority support</li>
+                    <li>All future upgrades included</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;">Go Elite →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3>I'm new to gap trading. Will this help?</h3>
+                <p>Absolutely. The scanner surfaces everything you need to learn: catalyst data, RVOL trends, float analysis. Pair it with the built-in journal to track and improve your results over time.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How does this compare to Finviz or TradeIdeas?</h3>
+                <p>Finviz is a great general screener but has no gap focus. TradeIdeas costs $79–$199/mo with a steep learning curve. GapperScout is purpose-built for gap trades at 1/10th the price.</p>
+            </div>
+            <div class="faq-item">
+                <h3>When does the morning scan arrive?</h3>
+                <p>Elite subscribers receive their morning scan at 7:00 AM ET every trading day — 2.5 hours before the open. Enough time to plan your trades.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What markets do you cover?</h3>
+                <p>All US-listed stocks and ETFs on NASDAQ, NYSE, and AMEX. Pre-market data starts flowing as early as 4:00 AM ET.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I cancel anytime?</h3>
+                <p>Yes. No contracts, no commitments. Cancel in one click. Your access continues through the end of the billing period.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Do I need to install anything?</h3>
+                <p>No. GapperScout runs entirely in your browser and via email. No downloads, no plugins, no configuration.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Will my price go up?</h3>
+                <p>Your price is locked as long as you stay subscribed. If you cancel and rejoin later, the then-current rate applies.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Is this financial advice?</h3>
+                <p>No. GapperScout is a stock screening tool. We surface data and setups. All trading decisions and risk management are your responsibility.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#">Blog</a>
+        <a href="#">Support</a>
+        <a href="#">Affiliates</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+    </div>
+    <p>© 2024 GapperScout. All rights reserved.</p>
+    <p style="margin-top:8px;">Not financial advice. Always do your own research before trading.</p>
+</footer>
+
+</body>
+</html>
